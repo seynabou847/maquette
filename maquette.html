@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxPHQhZc6x6yJ4x..."
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer">
+<title>ParBa</title>
+<style>
+  :root{
+    --teal-dark:#0c5d70;
+    --teal:#0d6a7d;
+    --bg-light:#e3edf1;
+    --card-blue:#dfeaf0;
+    --text-dark:#1c2f36;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:var(--bg-light);
+    color:var(--text-dark);
+  }
+  a{text-decoration:none;color:inherit;}
+
+  /* NAVBAR */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding:0 28px 0 26px;
+    background:#f1f4f5;
+    min-height:70px;
+    width:100%;
+    position:relative;
+    border-bottom:3px solid var(--teal-dark);
+  }
+  .logo{
+    font-weight:800;
+    font-size:23px;
+    color:var(--teal-dark);
+    letter-spacing:-0.04em;
+    flex:0 0 auto;
+    margin-left:0;
+  }
+  nav{
+    display:flex;
+    justify-content:center;
+    flex:1 1 auto;
+    min-width:0;
+  }
+  nav ul{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    background:var(--teal-dark);
+    border-radius:8px;
+    padding:7px 10px;
+    min-height:40px;
+    margin:0 auto;
+  }
+  nav ul li a{
+    color:var(--white);
+    font-size:12px;
+    padding:8px 12px;
+    display:block;
+    border-radius:6px;
+    font-weight:600;
+    line-height:1;
+  }
+  nav ul li a:hover{background:rgba(255,255,255,0.15);}
+  .auth-links{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    font-size:14px;
+    color:var(--teal-dark);
+    font-weight:600;
+    flex:0 0 auto;
+  }
+
+  /* HERO */
+  .hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:1100px;
+    margin:0 auto;
+    padding:60px 40px 40px;
+    gap:40px;
+  }
+  .hero-text p.eyebrow{
+    font-size:16px;
+    color:var(--text-dark);
+    margin-bottom:6px;
+  }
+  .hero-text h1{
+    font-size:48px;
+    color:var(--teal-dark);
+    margin-bottom:18px;
+  }
+  .hero-text p.desc{
+    font-size:15px;
+    line-height:1.6;
+    max-width:320px;
+    color:#333;
+  }
+  .hero-img{
+    width:420px;
+    max-width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-img img{
+    display:block;
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    filter: drop-shadow(0 10px 18px rgba(17,35,42,0.08));
+  }
+
+  .hero-buttons{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 40px 60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+  }
+  .btn{
+    min-width:230px;
+    padding:12px 24px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:800;
+    cursor:pointer;
+    border:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    letter-spacing:0.2px;
+    transition:transform 0.2s ease;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 0 rgba(9,46,56,0.12);
+    position:relative;
+    overflow:visible;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{
+    background:linear-gradient(180deg, #0b5d70 0%, #0a4d5d 100%);
+    color:var(--white);
+    border:2px solid rgba(7,48,58,0.12);
+    padding-right:58px;
+  }
+  .btn-outline{
+    background:rgba(255,255,255,0.08);
+    border:2px solid var(--teal-dark);
+    color:var(--teal-dark);
+    background-image:linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0.04));
+  }
+  .btn-icon,
+  .btn-caret{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .btn-icon svg,
+  .btn-caret svg{
+    width:18px;
+    height:18px;
+    display:block;
+  }
+  .btn-primary .btn-icon{
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    width:26px;
+    height:26px;
+    background:#f1f3f3;
+    border:2px solid #1a1a1a;
+    border-radius:50%;
+    box-shadow:0 0 0 3px rgba(11, 78, 89, 0.15);
+  }
+  .btn-primary .btn-icon svg{
+    width:14px;
+    height:14px;
+    stroke-width:2.2;
+    color:#1b1b1b;
+  }
+
+  /* INTRO BLOCK */
+  .intro{
+    background:var(--teal-dark);
+    color:var(--white);
+    padding:70px 20px;
+    text-align:center;
+  }
+  .intro h2{
+    font-size:36px;
+    margin-bottom:20px;
+  }
+  .intro .subtitle{
+    font-size:16px;
+    max-width:700px;
+    margin:0 auto 30px;
+    opacity:0.95;
+  }
+  .intro .body-text{
+    max-width:800px;
+    margin:0 auto;
+    font-size:14px;
+    line-height:1.8;
+    text-align:left;
+    opacity:0.92;
+  }
+
+  /* SECTION HEADERS */
+  .section-title{
+    text-align:center;
+    margin:30px 0 20px;
+  }
+  .section-title.confidence-title{
+    margin-top:18px;
+    margin-bottom:52px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .section-title .rule{
+    width:60px;
+    height:3px;
+    background:var(--teal-dark);
+    margin:0 auto 20px;
+  }
+  .section-title h2{
+    font-size:48px;
+    color:var(--teal-dark);
+    line-height:1.08;
+    letter-spacing:-1px;
+    text-align:center;
+    width:100%;
+  }
+
+  /* PARTNERS */
+  .partners-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    max-width:1200px;
+    margin:0 auto 60px;
+    padding:18px 24px;
+    background:#9cc9d9;
+    border-radius:0;
+  }
+  .arrow{
+    background:var(--teal-dark);
+    color:var(--white);
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    flex-shrink:0;
+    font-size:28px;
+    line-height:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .partners{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    gap:30px;
+    background:transparent;
+    border-radius:0;
+    padding:12px 0;
+  }
+  .partner-logo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:1;
+    text-align:center;
+    min-width:180px;
+    min-height:140px;
+  }
+  .partner-logo img{
+    display:block;
+    max-width:100%;
+    max-height:130px;
+    object-fit:contain;
+    background:transparent;
+  }
+  .partner-logo.round img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    background:transparent;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    max-width:980px;
+    margin:0 auto 42px;
+    padding:0 20px;
+  }
+  .testimonials{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    flex:1;
+    align-items:flex-start;
+    margin:0 auto;
+  }
+  .testimonial-card{
+    border:2px solid #0b5d70;
+    border-radius:18px;
+    padding:28px 28px 22px;
+    width:310px;
+    text-align:center;
+    position:relative;
+    background:rgba(255,255,255,0.08);
+    min-height:220px;
+    box-shadow:0 10px 18px rgba(10, 72, 82, 0.04);
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+  }
+  .avatar{
+    width:106px;
+    height:106px;
+    border-radius:50%;
+    background:#cfe3ea;
+    position:absolute;
+    top:-48px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    border:4px solid #0b5d70;
+    overflow:hidden;
+    box-shadow:0 0 0 4px rgba(11, 93, 112, 0.08);
+  }
+  .avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .testimonial-card h4{
+    margin-top:60px;
+    color:var(--teal-dark);
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:4px;
+    width:100%;
+    text-align:center;
+  }
+  .testimonial-card .role{
+    font-size:17px;
+    color:#1b4755;
+    margin-bottom:14px;
+    font-style:italic;
+    width:100%;
+    text-align:center;
+  }
+  .testimonial-card p{
+    font-size:15px;
+    line-height:1.5;
+    color:#1b2d34;
+    text-align:center;
+    width:100%;
+    max-width:220px;
+    margin:0 auto;
+  }
+
+  /* CONTACT */
+  .contact{
+    background:var(--teal-dark);
+    max-width:900px;
+    margin:0 auto 80px;
+    padding:50px 60px;
+    border-radius:4px;
+    color:var(--white);
+  }
+  .contact label{
+    display:block;
+    font-size:14px;
+    margin:18px 0 8px;
+  }
+  .contact input,
+  .contact textarea{
+    width:100%;
+    border:none;
+    border-radius:4px;
+    padding:12px 14px;
+    font-size:14px;
+    background:#eef7fb;
+    font-family:inherit;
+  }
+  .contact textarea{
+    min-height:110px;
+    resize:vertical;
+  }
+/* FOOTER */
+footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 3rem 8% 1.5rem;
+  font-size: 0.85rem;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer-col {
+  flex: 1;
+}
+
+.footer-col h3 {
+  color: #ffffff;
+  margin-bottom: 1.2rem;
+  font-size: 1.1rem;
+}
+
+.footer-col p {
+  line-height: 1.6;
+  color: #cccccc;
+}
+
+.footer-col.social {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* STYLE DE BASE DES PILULES SOCIALES */
+.social-pill {
+  background-color: #ffffff;
+  border-radius: 12px;
+  display: flex;
+}
+
+.social-pill a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: #005f73;
+  text-decoration: none;
+}
+
+.social-pill svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* PILULE HORIZONTALE (Sous "A Propos") */
+.social-pill.horizontal {
+  flex-direction: row;
+  gap: 15px;
+  padding: 8px 16px;
+  width: fit-content;
+  margin-top: 1.5rem;
+}
+
+/* PILULE VERTICALE (À droite du footer) */
+.social-pill.vertical {
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 8px;
+  align-items: center;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #222222;
+  padding-top: 1.5rem;
+  font-size: 0.75rem;
+  color: #888888;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ParBa</div>
+  <nav>
+    <ul>
+      <li><a href="#">Accueil</a></li>
+      <li><a href="#">A propos</a></li>
+      <li><a href="#">Partenaire</a></li>
+      <li><a href="#">Témoignage</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="auth-links">
+    <a href="#">Connexion</a>
+    <a href="#">Inscription</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Votre assistante !</p>
+    <h1>ParBa</h1>
+    <p class="desc">La gestion des remplacements est devenue un enjeu structurant pour les établissements sanitaires et médico-sociaux.</p>
+  </div>
+  <div class="hero-img">
+    <img src="heroimg.jpeg" alt="Image hero ParBa" />
+  </div>
+</section>
+
+<div class="hero-buttons">
+  <button class="btn btn-primary">
+    <span>Commencer    <i class="fa-solid fa-cloud"></i></span>
+  </button>
+  <button class="btn btn-outline">
+    <span>Mon réseau</span>
+    <span class="btn-caret" aria-hidden="true">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9l6 6 6-6"></path>
+      </svg>
+    </span>
+  </button>
+</div>
+
+<section class="intro">
+  <h2>ParBa</h2>
+  <p class="subtitle">La gestion des remplacements est devenue un enjeu structurant pour les établissements sanitaires et médico-sociaux.</p>
+  <p class="body-text">
+    Face à l'absentéisme et ou l'accroissement temporaire d'activité imprévisible dans le temps, la gestion des remplacements est devenue un enjeu structurant pour les établissements sanitaires et médico-sociaux. Les outils actuels sont chronophages et peu efficients. Parba propose une solution digitale simple et efficace, adaptée aux besoins de toutes les structures.<br><br>
+    ParBa a été pensé pour révolutionner la gestion des ressources humaines dans la santé. Cette solution de pilotage des absences et des remplacements de personnel, 100% en ligne permet aux établissements sanitaires et médico-sociaux de gérer leur personnel (agents, salariés et vacataires).
+  </p>
+</section>
+
+<div class="section-title">
+  <div class="rule"></div>
+  <h2>Nos partenaires</h2>
+</div>
+<div class="partners-wrap">
+  <button class="arrow" aria-label="Précédent">‹</button>
+  <div class="partners">
+    <div class="partner-logo"><img src="part1.png" alt="Partenaire 1" /></div>
+    <div class="partner-logo round"><img src="part2.png" alt="Partenaire 2" /></div>
+    <div class="partner-logo round"><img src="part3.png" alt="Partenaire 3" /></div>
+  </div>
+  <button class="arrow" aria-label="Suivant">›</button>
+</div>
+
+<div class="section-title confidence-title">
+  <h2>Ils nous font confiance !</h2>
+</div>
+<div class="testimonials-wrap">
+  <button class="arrow">‹</button>
+  <div class="testimonials">
+    <div class="testimonial-card">
+      <div class="avatar"><img src="adam.jpeg" alt="Adam" /></div>
+      <h4>Adams Smith</h4>
+      <p class="role">General manager</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean id in posuere id leo, auctor aliquam feugiat fermentum. Aliquam integer ullamcorper tortor ac quis tortor. Pulvinar nisl sed.</p>
+    </div>
+    <div class="testimonial-card">
+      <div class="avatar"><img src="juillette.jpeg" alt="Juliette" /></div>
+      <h4>Juliette Faye</h4>
+      <p class="role">Self Care</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean id in posuere id leo, auctor aliquam feugiat fermentum. Aliquam integer ullamcorper tortor ac quis tortor. Pulvinar nisl sed.</p>
+    </div>
+  </div>
+  <button class="arrow">›</button>
+</div>
+
+<div class="section-title">
+  <div class="rule"></div>
+  <h2>Contact</h2>
+</div>
+<div class="contact">
+  <form>
+    <label>Nom complet</label>
+    <input type="text">
+    <label>Structure</label>
+    <input type="text">
+    <label>Adresse mail</label>
+    <input type="email">
+    <label>Message</label>
+    <textarea></textarea>
+  </form>
+</div>
+
+<!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-col">
+        <h3>ParBa</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc auctor est et ultricies. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>A Propos</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Euismod dignissim tortor nam tincidunt donec. Vulputate tortor nulla aliquam sed scelerisque.</p>
+        
+        <!-- PILULE SOCIALE HORIZONTALE -->
+        <div class="social-pill horizontal">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.936 9.936 0 0024 4.59z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.762-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- PILULE SOCIALE VERTICALE -->
+      <div class="footer-col social">
+        <div class="social-pill vertical">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.936 9.936 0 0024 4.59z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.762-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      COPYRIGHT 2021 | DEFAR Sci - Tout droit réservés
+    </div>
+  </footer>
+
+</body>
+</html>
